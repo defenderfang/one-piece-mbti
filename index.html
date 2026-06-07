@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海贼王人格航海测试 · ONE PIECE MBTI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean-deep: #0a1628;
+      --ocean-mid: #132a4a;
+      --gold: #e8b84a;
+      --gold-light: #f5d78e;
+      --coral: #e85d4a;
+      --foam: #a8d4f0;
+      --paper: #f4e8d0;
+      --ink: #1a1208;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Outfit", "Segoe UI", sans-serif;
+      color: var(--paper);
+      background: var(--ocean-deep);
+      overflow-x: hidden;
+    }
+
+    .waves {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 120% 80% at 50% 100%, #1a4a7a 0%, transparent 55%),
+        radial-gradient(ellipse 80% 50% at 80% 20%, #0d2840 0%, transparent 50%),
+        linear-gradient(180deg, var(--ocean-deep) 0%, var(--ocean-mid) 100%);
+      pointer-events: none;
+    }
+
+    .waves::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%231a4a7a' fill-opacity='0.35' d='M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x bottom;
+      background-size: cover;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift {
+      from { transform: translateX(-2%); }
+      to { transform: translateX(2%); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      text-shadow: 0 2px 20px var(--shadow);
+    }
+
+    h1 span {
+      color: var(--gold-light);
+    }
+
+    .subtitle {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--foam);
+      opacity: 0.9;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(244, 232, 208, 0.12) 0%, rgba(19, 42, 74, 0.6) 100%);
+      border: 2px solid rgba(232, 184, 74, 0.35);
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      box-shadow:
+        0 8px 32px var(--shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .card::before {
+      content: "WANTED";
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--coral);
+      opacity: 0.7;
+      font-weight: 700;
+    }
+
+    .card {
+      position: relative;
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--foam);
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-num {
+      font-size: 0.85rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+      color: var(--paper);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: var(--paper);
+      background: rgba(10, 22, 40, 0.5);
+      border: 2px solid rgba(168, 212, 240, 0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .option:hover {
+      border-color: var(--gold);
+      background: rgba(232, 184, 74, 0.12);
+      transform: translateX(4px);
+    }
+
+    .option:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .intro-text {
+      line-height: 1.7;
+      color: var(--foam);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 1rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #b8922e;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #b8922e;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #b8922e;
+    }
+
+    .btn-secondary {
+      margin-top: 0.75rem;
+      background: transparent;
+      color: var(--foam);
+      border: 2px solid rgba(168, 212, 240, 0.4);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .result-type {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-character {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.75rem;
+      color: var(--coral);
+      margin-bottom: 0.5rem;
+    }
+
+    .result-crew {
+      font-size: 0.85rem;
+      color: var(--foam);
+      opacity: 0.85;
+    }
+
+    .result-body {
+      line-height: 1.75;
+      color: var(--paper);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .trait {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      background: rgba(232, 184, 74, 0.2);
+      border: 1px solid rgba(232, 184, 74, 0.4);
+      border-radius: 2rem;
+      color: var(--gold-light);
+    }
+
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(168, 212, 240, 0.2);
+    }
+
+    .dim {
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    .dim-label {
+      color: var(--foam);
+      opacity: 0.7;
+      margin-bottom: 0.25rem;
+    }
+
+    .dim-value {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: var(--foam);
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="waves" aria-hidden="true"></div>
+  <div class="container">
+    <header>
+      <div class="badge">Grand Line · 人格航海</div>
+      <h1>海贼王 <span>MBTI</span> 航海测试</h1>
+      <p class="subtitle">8 道题 · 测出你最像哪一位海贼</p>
+    </header>
+
+    <div class="card">
+      <div id="screen-intro" class="screen active">
+        <p class="intro-text">
+          伟大航路上，每个人都有自己的航行方式。回答下面 8 道简单问题，我们将根据 MBTI 四维度（外向/内向、感觉/直觉、思考/情感、判断/知觉），为你匹配一位《海贼王》中的角色——看看你的灵魂更接近草帽团的谁！
+        </p>
+        <button type="button" class="btn" id="btn-start">扬帆起航 · 开始测试</button>
+      </div>
+
+      <div id="screen-quiz" class="screen">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progress-text">第 1 / 8 题</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <p class="question-num" id="question-num"></p>
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div id="screen-result" class="screen">
+        <div class="result-header">
+          <p class="result-type" id="result-type"></p>
+          <p class="result-character" id="result-character"></p>
+          <p class="result-crew" id="result-crew"></p>
+        </div>
+        <div class="traits" id="result-traits"></div>
+        <p class="result-body" id="result-body"></p>
+        <div class="dimension-grid" id="dimension-grid"></div>
+        <button type="button" class="btn" id="btn-retry">重新测试</button>
+        <button type="button" class="btn btn-secondary" id="btn-share">复制结果分享</button>
+      </div>
+    </div>
+
+    <footer>仅供娱乐 · 人格类型与角色匹配为趣味解读，非官方设定</footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        text: "刚登上陌生岛屿，你通常会——",
+        options: [
+          { label: "立刻找当地人打听情报，和谁都聊得起来", axis: "E" },
+          { label: "先独自观察环境，再决定要不要接触他人", axis: "I" },
+        ],
+      },
+      {
+        text: "解读历史正文（Poneglyph）时，你更依赖——",
+        options: [
+          { label: "已知的文献、地图和确凿的证据", axis: "S" },
+          { label: "图案背后的象征、联想与多种可能性", axis: "N" },
+        ],
+      },
+      {
+        text: "伙伴为了救你违反了船规，你会——",
+        options: [
+          { label: "先冷静分析对错与后果，再谈感情", axis: "T" },
+          { label: "先感谢这份心意，再一起商量怎么办", axis: "F" },
+        ],
+      },
+      {
+        text: "出航前，你更喜欢——",
+        options: [
+          { label: "列好航线、补给清单，按计划推进", axis: "J" },
+          { label: "大致有个方向，路上随机应变", axis: "P" },
+        ],
+      },
+      {
+        text: "宴会上的你更像——",
+        options: [
+          { label: "带动气氛，和很多人一起唱歌大笑", axis: "E" },
+          { label: "和两三个知己深聊，或安静享受美食", axis: "I" },
+        ],
+      },
+      {
+        text: "面对「传说中的宝藏」，你更相信——",
+        options: [
+          { label: "亲眼所见、亲手摸到的真实", axis: "S" },
+          { label: "世代流传的信念与未来的意义", axis: "N" },
+        ],
+      },
+      {
+        text: "两个伙伴激烈争吵，你会——",
+        options: [
+          { label: "指出谁逻辑不对、怎样解决最有效", axis: "T" },
+          { label: "先安抚情绪，让大家重新团结", axis: "F" },
+        ],
+      },
+      {
+        text: "面对四皇级别的强敌，你的心态更接近——",
+        options: [
+          { label: "按既定战略执行，步步为营", axis: "J" },
+          { label: "临场发挥，相信直觉与临场爆发", axis: "P" },
+        ],
+      },
+    ];
+
+    const CHARACTERS = {
+      INTJ: {
+        name: "妮可·罗宾",
+        crew: "草帽海贼团 · 考古学家",
+        traits: ["深沉", "博学", "独立"],
+        desc: "你像罗宾一样冷静而深邃，善于在混乱中看清本质。你不爱张扬，却拥有支撑团队的关键智慧；对真相与历史有着执着，是值得信赖的「暗线战略家」。",
+      },
+      INTP: {
+        name: "特拉法尔加·罗",
+        crew: "红心海贼团 · 船长",
+        traits: ["理性", "布局", "冷静"],
+        desc: "你与罗相似：逻辑清晰、计划周密，习惯在行动前算好每一步。表面冷淡，内心却有明确的信念与底线，是典型的「外科式」思考者。",
+      },
+      ENTJ: {
+        name: "波雅·汉库克",
+        crew: "九蛇海贼团 · 船长",
+        traits: ["强势", "领袖", "决断"],
+        desc: "你具备汉库克的领袖气场：目标明确、执行力强，习惯掌控局面。外表可能高傲，但对认定的人与事会付出全部忠诚与力量。",
+      },
+      ENTP: {
+        name: "乌索普",
+        crew: "草帽海贼团 · 狙击手",
+        traits: ["机智", "脑洞", "应变"],
+        desc: "你像乌索普一样点子多、嘴皮子灵，危机时刻总能想出离谱却有效的办法。看似胆小，关键时刻却比谁都勇敢——创意就是你的恶魔果实。",
+      },
+      INFJ: {
+        name: "甚平",
+        crew: "草帽海贼团 · 舵手",
+        traits: ["仁义", "洞察", "稳重"],
+        desc: "你与甚平一样重情重义、看透世事却不失希望。你善于在冲突中调和，用温和而坚定的方式守护同伴，是团队里的「精神压舱石」。",
+      },
+      INFP: {
+        name: "乔巴",
+        crew: "草帽海贼团 · 船医",
+        traits: ["温柔", "敏感", "治愈"],
+        desc: "你拥有乔巴般的赤子之心：善良、细腻，容易为同伴感动。你可能害羞，但内心的勇气与医术（或专长）会在最需要时闪耀。",
+      },
+      ENFJ: {
+        name: "萨博",
+        crew: "革命军 · 参谋总长",
+        traits: ["理想", "凝聚", "担当"],
+        desc: "你像萨博一样胸怀理想，善于点燃他人的信念。你重视伙伴与正义，愿意为更大的目标牺牲小我，是天生的「革命火种」。",
+      },
+      ENFP: {
+        name: "蒙奇·D·路飞",
+        crew: "草帽海贼团 · 船长",
+        traits: ["自由", "热血", "感染"],
+        desc: "你就是路飞本路：单纯、执着、把「伙伴」看得比一切都重。你相信梦想，用行动感染身边的人，是行走的太阳——「我要成为海贼王」那种人。",
+      },
+      ISTJ: {
+        name: "罗罗诺亚·索隆",
+        crew: "草帽海贼团 · 剑士",
+        traits: ["坚毅", "自律", "可靠"],
+        desc: "你与索隆一样沉默可靠：话不多，承诺必达。你重视纪律与修炼，在混乱中仍是团队最稳的刀刃——迷路是小事，方向从不含糊。",
+      },
+      ISFJ: {
+        name: "娜美",
+        crew: "草帽海贼团 · 航海士",
+        traits: ["细致", "守护", "务实"],
+        desc: "你像娜美一样务实而细腻：关心天气、资源与每个人的安危。外表可能计较，内心却把伙伴护在最深处——团队的「天气与宝藏」管理者。",
+      },
+      ESTJ: {
+        name: "弗兰奇",
+        crew: "草帽海贼团 · 船匠",
+        traits: ["实干", "豪迈", "组织"],
+        desc: "你与弗兰奇一样超级热血又超级能干：动手能力强，喜欢把想法变成现实。你是团队里的「BUILDER」，用钢铁般的热情支撑大家前进。",
+      },
+      ESFJ: {
+        name: "山治",
+        crew: "草帽海贼团 · 厨师",
+        traits: ["体贴", "礼仪", "奉献"],
+        desc: "你像山治一样温柔而讲究：照顾每个人的胃与心，重视骑士精神与团队和谐。你的温柔不是软弱，而是为了守护而燃烧的火焰。",
+      },
+      ISTP: {
+        name: "罗罗诺亚·索隆",
+        crew: "草帽海贼团 · 剑士",
+        traits: ["酷静", "行动派", "专注"],
+        desc: "你是索隆式的行动派：不爱废话，用实力说话。危机时冷静出手，平时专注自己的「道」——三刀流人生，一刀一事。",
+      },
+      ISFP: {
+        name: "布鲁克",
+        crew: "草帽海贼团 · 音乐家",
+        traits: ["浪漫", "艺术", "洒脱"],
+        desc: "你与布鲁克一样：灵魂里住着音乐与幽默，哪怕历经沧桑仍保持优雅与玩笑。你活在当下，用艺术与微笑化解黑暗——「哟吼吼吼！」",
+      },
+      ESTP: {
+        name: "艾斯",
+        crew: "白胡子海贼团 · 二番队队长",
+        traits: ["冲劲", "义气", "直率"],
+        desc: "你像艾斯一样热血直率：敢作敢当，为弟弟与伙伴可以燃烧一切。你享受当下的战斗与自由，是团队里最耀眼的火焰之一。",
+      },
+      ESFP: {
+        name: "波特卡斯·D·艾斯",
+        crew: "白胡子海贼团 · 二番队队长",
+        traits: ["阳光", "派对", "魅力"],
+        desc: "你拥有艾斯般的阳光气场：走到哪都能成为焦点，享受冒险与聚会。你用最直接的方式表达爱——「笨蛋弟弟」也会被你护在身后。",
+      },
+    };
+
+    const DIM_LABELS = {
+      EI: ["外向 E", "内向 I"],
+      SN: ["感觉 S", "直觉 N"],
+      TF: ["思考 T", "情感 F"],
+      JP: ["判断 J", "知觉 P"],
+    };
+
+    let currentIndex = 0;
+    const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      $(id).classList.add("active");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+      const pct = Math.round((currentIndex / total) * 100);
+
+      $("progress-text").textContent = `第 ${currentIndex + 1} / ${total} 题`;
+      $("progress-pct").textContent = `${pct}%`;
+      $("progress-fill").style.width = `${pct}%`;
+      $("question-num").textContent = `QUESTION ${currentIndex + 1}`;
+      $("question-text").textContent = q.text;
+
+      const container = $("options");
+      container.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.textContent = `${String.fromCharCode(65 + i)}. ${opt.label}`;
+        btn.addEventListener("click", () => selectOption(opt.axis));
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(axis) {
+      scores[axis]++;
+      currentIndex++;
+      if (currentIndex < QUESTIONS.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function getType() {
+      const type =
+        (scores.E >= scores.I ? "E" : "I") +
+        (scores.S >= scores.N ? "S" : "N") +
+        (scores.T >= scores.F ? "T" : "F") +
+        (scores.J >= scores.P ? "J" : "P");
+      return type;
+    }
+
+    function showResult() {
+      const type = getType();
+      const char = CHARACTERS[type] || CHARACTERS.ENFP;
+
+      $("result-type").textContent = type;
+      $("result-character").textContent = char.name;
+      $("result-crew").textContent = char.crew;
+
+      const traitsEl = $("result-traits");
+      traitsEl.innerHTML = "";
+      char.traits.forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "trait";
+        span.textContent = t;
+        traitsEl.appendChild(span);
+      });
+
+      $("result-body").textContent = char.desc;
+
+      const grid = $("dimension-grid");
+      grid.innerHTML = "";
+      const pairs = [
+        ["EI", scores.E >= scores.I ? "E" : "I"],
+        ["SN", scores.S >= scores.N ? "S" : "N"],
+        ["TF", scores.T >= scores.F ? "T" : "F"],
+        ["JP", scores.J >= scores.P ? "J" : "P"],
+      ];
+      pairs.forEach(([key, val]) => {
+        const div = document.createElement("div");
+        div.className = "dim";
+        div.innerHTML = `<div class="dim-label">${DIM_LABELS[key][0].split(" ")[1]}/${DIM_LABELS[key][1].split(" ")[1]}</div><div class="dim-value">${val}</div>`;
+        grid.appendChild(div);
+      });
+
+      showScreen("screen-result");
+      $("progress-fill").style.width = "100%";
+    }
+
+    function resetQuiz() {
+      currentIndex = 0;
+      Object.keys(scores).forEach((k) => (scores[k] = 0));
+      renderQuestion();
+      showScreen("screen-quiz");
+    }
+
+    $("btn-start").addEventListener("click", () => {
+      resetQuiz();
+    });
+
+    $("btn-retry").addEventListener("click", () => {
+      showScreen("screen-intro");
+    });
+
+    $("btn-share").addEventListener("click", () => {
+      const type = $("result-type").textContent;
+      const name = $("result-character").textContent;
+      const text = `我在海贼王 MBTI 测试中是 ${type} · ${name}！来测测你是草帽团的谁→`;
+      navigator.clipboard.writeText(text).then(
+        () => alert("结果已复制到剪贴板！"),
+        () => alert(text)
+      );
+    });
+  </script>
+</body>
+</html>
